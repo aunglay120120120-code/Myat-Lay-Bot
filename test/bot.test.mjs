@@ -164,3 +164,11 @@ test('multiple admins and exact ID matching',()=>{
  assert.equal(isAdmin(env,undefined),false);
  assert.equal(isAdmin({ADMIN_USER_ID:'123'},123),true);
 });
+
+
+test('caption uses current Myanmar date and updated title without preview prefix',()=>{
+ const caption=albumCaption('2026-12-30',KINDS,true,6,new Date('2026-12-30T18:00:00Z'));
+ assert.ok(caption.startsWith('🌙 Night 2D 96Z\n📅 31.12.2026\n'));
+ assert.ok(!caption.includes('TEST PREVIEW'));
+ assert.ok(caption.includes('Published results: 6/6 · Test only'));
+});
