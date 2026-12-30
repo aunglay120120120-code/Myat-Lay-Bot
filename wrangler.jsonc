@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "night-2d-report-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {"enabled": true},
+  "vars": {"NIGHT_2D_API_URL": "https://night-2d-new.yehtetaung7655.workers.dev"},
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "night-2d-report-db",
+      "database_id": "REPLACE_WITH_NEW_D1_DATABASE_ID"
+    }
+  ],
+  "triggers": {"crons": ["* * * * *"]},
+  "browser": {"binding": "BROWSER"}
+}

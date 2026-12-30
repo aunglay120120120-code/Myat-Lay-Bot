@@ -1,0 +1,14 @@
+{
+  "name": "night-2d-report-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines":{"node":">=22.13.0"},
+  "scripts": {
+    "check":"node --check src/index.js && node --check src/bot.js && node --check src/layout.js && node --check deploy.mjs",
+    "test":"node --test test/*.test.mjs",
+    "deploy":"node deploy.mjs"
+  },
+  "dependencies":{"@cloudflare/puppeteer":"^1.0.0"},
+  "devDependencies":{"wrangler":"^4.0.0"}
+}
