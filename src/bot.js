@@ -148,9 +148,9 @@ export async function renderReport(env,rows,date,kinds=KINDS){
   return out;
  }finally{await browser.close();}
 }
-export function albumCaption(date,kinds,preview,count){
+export function albumCaption(date,kinds,preview,count,now=new Date()){
  const names=kinds.map(k=>LABELS[KINDS.indexOf(k)]).join(' · ');
- return `${preview?'🧪 TEST PREVIEW · ':''}🌙 Night 2D\n📅 ${date.split('-').reverse().join('.')}\n${names}\n${preview?`Published results: ${count}/6 · Test only`:'🌙 Daily Report · Myanmar Time 2:00 AM'}`;
+ return `🌙 Night 2D 96Z\n📅 ${myanmarParts(now).date.split('-').reverse().join('.')}\n${names}\n${preview?`Published results: ${count}/6 · Test only`:'🌙 Daily Report · Myanmar Time 2:00 AM'}`;
 }
 export async function sendPhotos(env,chatId,blobs,date,kinds,preview,count,fetcher=fetch){
  if(!blobs.length||blobs.length!==kinds.length)throw new Error('Invalid report image count');
