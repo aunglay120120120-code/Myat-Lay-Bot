@@ -5,7 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {KINDS,ROUNDS,SIZES,CALENDAR_CROP,calendarDates,overlaySvg,missingStats,missingSections,missingSvg,reportHtml,shift,validDate,groupMissing} from '../src/layout.js';
 import {categories,streaks} from '../src/v29-calculations.js';
-import {normalizeApiRows,apiRows,syncRows,ensureNightSchema,report,runNight2dScheduled,reportDate,albumCaption,sendPhotos} from '../src/bot.js';
+import {isAdmin,normalizeApiRows,apiRows,syncRows,ensureNightSchema,report,runNight2dScheduled,reportDate,albumCaption,sendPhotos} from '../src/bot.js';
 import worker,{handleUpdate} from '../src/index.js';
 import {IMAGES} from '../src/images.js';
 
@@ -154,4 +154,13 @@ test('unauthorized webhook and setup do not process requests',async()=>{
  const s=await worker.fetch(new Request('https://example.com/setup-webhook'),env,ctx);assert.equal(s.status,401);
  const health=await worker.fetch(new Request('https://example.com/health'),env,ctx);assert.equal((await health.json()).service,'Night 2D Report Bot');
  env.sql.close();
+});
+
+test('multiple admins and exact ID matching',()=>{
+ const env={ADMIN_USER_ID:'123, 456'};
+ assert.equal(isAdmin(env,123),true);
+ assert.equal(isAdmin(env,456),true);
+ assert.equal(isAdmin(env,45),false);
+ assert.equal(isAdmin(env,undefined),false);
+ assert.equal(isAdmin({ADMIN_USER_ID:'123'},123),true);
 });
