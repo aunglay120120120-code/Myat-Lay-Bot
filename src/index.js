@@ -1,4 +1,4 @@
-import {tg,ensureNightSchema,night2dMessage,night2dCallback,runNight2dScheduled} from './bot.js';
+import {isAdmin,tg,ensureNightSchema,night2dMessage,night2dCallback,runNight2dScheduled} from './bot.js';
 
 const clean=(env,e)=>String(e?.message||e||'Error').split(String(env.BOT_TOKEN||'__none__')).join('[REDACTED]').slice(0,500);
 export async function handleUpdate(env,update){
@@ -7,7 +7,7 @@ export async function handleUpdate(env,update){
  if(!msg||!msg.chat||typeof msg.text!=='string')return;
  const command=msg.text.trim().split(/\s+/)[0].split('@')[0].toLowerCase();
  if(command==='/myid'&&msg.chat.type==='private')return tg(env,'sendMessage',{chat_id:msg.chat.id,text:'Telegram ID: '+msg.from.id});
- if(command==='/start'&&msg.chat.type==='private'&&String(msg.from?.id)!==String(env.ADMIN_USER_ID||'')){
+ if(command==='/start'&&msg.chat.type==='private'&&!isAdmin(env,msg.from?.id)){
   return tg(env,'sendMessage',{chat_id:msg.chat.id,text:'🌙 Night 2D Report Bot\nAdmin အတွက် သီးသန့် Report Bot ဖြစ်ပါသည်။'});
  }
  return night2dMessage(env,msg);

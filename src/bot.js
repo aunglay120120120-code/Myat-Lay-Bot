@@ -31,7 +31,10 @@ async function del(env,k){await env.DB.prepare('DELETE FROM night2d_settings WHE
 async function registerTarget(env,type,id){await put(env,type+'_id',id);}
 
 
-function isAdmin(env,id){return Boolean(env.ADMIN_USER_ID)&&Boolean(id)&&String(id)===String(env.ADMIN_USER_ID);}
+export function isAdmin(env,id){
+ const userId=String(id??'');
+ return /^\d+$/.test(userId)&&String(env.ADMIN_USER_ID??'').split(/[,\s]+/).filter(x=>/^\d+$/.test(x)).includes(userId);
+}
 export function normalTime(t){
  const s=String(t||'').trim().toUpperCase().replace(/\s+/g,' ');
  const m=s.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/);
