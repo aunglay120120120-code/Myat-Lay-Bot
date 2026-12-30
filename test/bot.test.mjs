@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
-import {KINDS,ROUNDS,SIZES,calendarDates,overlaySvg,missingStats,missingSections,missingSvg,reportHtml,shift,validDate,groupMissing} from '../src/layout.js';
+import {KINDS,ROUNDS,SIZES,CALENDAR_CROP,calendarDates,overlaySvg,missingStats,missingSections,missingSvg,reportHtml,shift,validDate,groupMissing} from '../src/layout.js';
 import {categories,streaks} from '../src/v29-calculations.js';
 import {normalizeApiRows,apiRows,syncRows,ensureNightSchema,report,runNight2dScheduled,reportDate,albumCaption,sendPhotos} from '../src/bot.js';
 import worker,{handleUpdate} from '../src/index.js';
@@ -54,15 +54,27 @@ test('template byte identity and original grid sizes',()=>{
   assert.ok(reportHtml(k,full,date).includes('viewBox="0 0 '+SIZES[k].join(' ')+'"'));
  }
 });
-test('half-month rollover and all 31 dates on the larger untouched calendar',()=>{
- assert.deepEqual(calendarDates('2026-12-29').map(x=>x.length),[15,16]);
- assert.equal(calendarDates('2027-01-01')[0][0],'2026-12-16');
+test('V29 15-row calendar: crop surplus rows, preserve footer, exact rollover rules',()=>{
+ assert.deepEqual(SIZES.calendar,[1030,1251]);
+ assert.equal(CALENDAR_CROP.topHeight+CALENDAR_CROP.sourceHeight-CALENDAR_CROP.footerStart,SIZES.calendar[1]);
+ assert.deepEqual(calendarDates('2026-12-29').map(x=>[x[0],x.at(-1),x.length]),[['2026-12-02','2026-12-16',15],['2026-12-17','2026-12-31',15]]);
+ assert.equal(calendarDates('2027-01-01')[0][0],'2026-12-17');
  assert.equal(calendarDates('2027-01-01')[0].at(-1),'2026-12-31');
  assert.deepEqual(calendarDates('2028-02-20').map(x=>x.length),[15,14]);
+ assert.deepEqual(calendarDates('2027-02-20').map(x=>x.length),[15,13]);
+ assert.deepEqual(calendarDates('2027-04-20').map(x=>x.length),[15,15]);
+ for(const year of [2026,2027,2028])for(let month=1;month<=12;month++)for(const day of ['01','16']){
+  const d=year+'-'+String(month).padStart(2,'0')+'-'+day;
+  assert.ok(calendarDates(d).every(ds=>ds.length<=15&&ds.every(validDate)));
+ }
  const s=overlaySvg('calendar',full,date);
- assert.equal((s.match(/class="calendar-date"/g)||[]).length,31);
- assert.equal((s.match(/class="calendar-result"/g)||[]).length,29*6);
+ assert.equal((s.match(/class="calendar-date"/g)||[]).length,30);
+ assert.equal((s.match(/class="calendar-result"/g)||[]).length,28*6);
  assert.ok(!s.includes('data-date="2026-12-30" data-time='));
+ const html=reportHtml('calendar',full,date);
+ assert.ok(html.includes('calendar-top')&&html.includes('calendar-footer')&&html.includes('top:-1359px'));
+ assert.ok(!s.includes('NaN'));
+ for(const k of KINDS.filter(k=>k!=='calendar'))assert.ok(!reportHtml(k,full,date).includes('calendar-band'));
 });
 test('pair reports 14 days, last two rows empty; 6 TIMES four days, 12 rows',()=>{
  for(const k of ['pair_10','pair_11','pair_12']){
