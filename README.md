@@ -1,4 +1,4 @@
-# Night 2D Report Bot V1
+# Night 2D Report Bot — Calendar Update V2
 
 Standalone Telegram report bot (Cloudflare Worker + D1 + Browser Rendering).
 Original source: Night-Owl-2D-Bot-v29. This is a separate new bot; do NOT replace the original New Zealand/Night Owl repository, database or Telegram bot.
@@ -7,9 +7,9 @@ Original source: Night-Owl-2D-Bot-v29. This is a separate new bot; do NOT replac
 
 - Night 2D API မှ published history ရယူပြီး ကလင်ဒါ၊ ပျောက်ကဒ်၊ လက်တွက်ဆိုဒ် ၃ ပုံနှင့် 6 TIMES ပုံ — စုစုပေါင်း ၆ ပုံ ထုတ်ပေးသည်။
 - အချိန်များ: 10:00 PM / 10:30 PM / 11:00 PM / 11:30 PM / 12:00 AM / 12:30 AM။
-- Owner ပေးထားသော WebP template ၆ ပုံကို pixel အတိုင်းထား၍ ရက်စွဲနှင့် ဂဏန်းများကိုသာ overlay ဖြည့်သည်။ 6 TIMES ပုံထဲရှိ Night Owl 2D 95Z အမည်အပါအဝင် မူလ artwork မပြောင်းထားပါ။
+- Owner ပေးထားသော WebP template ၆ ပုံကို သုံး၍ ရက်စွဲနှင့် ဂဏန်းများကို overlay ဖြည့်သည်။ ကလင်ဒါတွင် မလိုအပ်သော အောက်ဆုံး ၆ row ကိုသာ ဖြတ်ကာ မူလအောက်ခြေ artwork ပြန်ချိတ်ထားသည်။ 6 TIMES ပုံထဲရှိ Night Owl 2D 95Z အမည်အပါအဝင် မူလ artwork မပြောင်းထားပါ။
 - V29 မှ categories, streaks တွက်ချက်မှုနှင့် embedded Noto Sans Myanmar font ကို အတိအကျ ယူထားသည်။ ပတ်သီး၊ ဘရိတ်၊ စုံစုံ/မမ/စုံမ/မစုံ၊ နတ်ခတ်/ပါဝါ/ညီကို/အပူး တို့ကို သက်ဆိုင်ရာ box မှာ ပြသည်။ 0 ရက် ပျောက်အုပ်စုကို မပြ၊ ရက်တူများကို group လုပ်သည်။
-- ကလင်ဒါ: ၁ ရက်မှ ၁၅ ရက်အတွင်း ယခင်လ ဒုတိယပိုင်း + ယခုလ ပထမပိုင်း၊ ၁၆ ရက်မှစ ယခုလ နှစ်ပိုင်း။ အသစ်ပုံတွင် နေရာလုံလောက်၍ 31-day month အားလုံးကို ပြနိုင်သည်။ မထွက်သေးသော ဂဏန်းကွက်များ ဗလာထားသည်။
+- ကလင်ဒါ: ၁ ရက်မှ ၁၅ ရက်အတွင်း ယခင်လ ဒုတိယပိုင်း + ယခုလ ပထမပိုင်း၊ ၁၆ ရက်မှစ ယခုလ နှစ်ပိုင်း။ V29 အတိုင်း တစ်ဖက်စီ ၁၅ row သတ်မှတ်ထားသည်။ 31-day month တွင် ဒုတိယပိုင်း report ၌ ၂–၁၆ နှင့် ၁၇–၃၁ ပြသည်။ မထွက်သေးသော ဂဏန်းကွက်များ ဗလာထားသည်။
 - လက်တွက်ဆိုဒ်တစ်ပုံစီတွင် ရက် ၁၄ ရက်၊ နောက်ဆုံး ၂ row ဗလာ။ 6 TIMES: V29 ၏ ၄ ရက် rolling window ကို သုံး၍ တစ်ရက် ၃ row၊ ၁၂ row ဖြည့်ပြီး ကျန် ၄ row ဗလာထားသည်။
 - Group/Channel အတွက် အလိုအလျောက် ပို့ချိန်: မြန်မာစံတော်ချိန် 02:00 AM (ယခင် session date); Result ၆ ကြိမ်လုံးရှိမှ ပို့မည်။ မပြည့်သေးလျှင် 02:59 AM အထိ တစ်မိနစ်တစ်ကြိမ် ပြန်စစ်မည်။ ပို့ပြီးသော destination ကို ထပ်မပို့ရန် D1 မှတ်တမ်းစစ်သည်။
 - Test All / Test one / Test Group / Test Channel / Check API / Auto Report Status ပါသည်။
@@ -110,3 +110,6 @@ Bot အသစ်ကို Group/Channel ထဲ admin ပေးပါ; channel �
 - 6 TIMES retains the provided original artwork text "Night Owl 2D 95Z".
 
 Optional local preview utility: install sharp separately with `npm install --no-save sharp`, save the source API's public JSON array to a local file, then use `node preview-local.mjs history.json YYYY-MM-DD output-folder`. Local librsvg and system font may differ slightly from Cloudflare's browser rendering.
+
+## Calendar Update V2
+Replace only src/layout.js, test/bot.test.mjs, preview-local.mjs and this README. Database ID, Worker name, secrets and API remain unchanged. Calendar artwork is cropped to 1030×1251 with original footer; all five other report outputs are unchanged. Local tests: 11/11 passed; production redeploy required.
