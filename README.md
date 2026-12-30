@@ -113,3 +113,6 @@ Optional local preview utility: install sharp separately with `npm install --no-
 
 ## Calendar Update V2
 Replace only src/layout.js, test/bot.test.mjs, preview-local.mjs and this README. Database ID, Worker name, secrets and API remain unchanged. Calendar artwork is cropped to 1030×1251 with original footer; all five other report outputs are unchanged. Local tests: 11/11 passed; production redeploy required.
+
+## Multiple administrators
+Set ADMIN_USER_ID to comma-separated Telegram user IDs, e.g. `123456789,987654321`. All listed admins have equal permissions and share the same group/channel settings. Existing single IDs still work.
