@@ -107,7 +107,7 @@ Bot အသစ်ကို Group/Channel ထဲ admin ပေးပါ; channel �
 - The Worker only generates reports for published historical results. It does not submit bets or publish new results to the source API.
 - Reports are saved against the API's date labels. If the source assigns a wrong session date, fix the API data at its source; the bot does not silently guess a replacement result or date.
 - In the rare event Telegram accepts a message and the Worker stops before D1 records the success, a retry can duplicate the album. Test sends are intentionally not deduplicated.
-- 6 TIMES retains the provided original artwork text "Night Owl 2D 95Z".
+- 6 TIMES artwork uses "Night 2D" and "Night 2D 96Z".
 
 Optional local preview utility: install sharp separately with `npm install --no-save sharp`, save the source API's public JSON array to a local file, then use `node preview-local.mjs history.json YYYY-MM-DD output-folder`. Local librsvg and system font may differ slightly from Cloudflare's browser rendering.
 
